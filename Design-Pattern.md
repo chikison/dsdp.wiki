@@ -1,4 +1,5 @@
-# 1. Template method
+# 1. 변하지 않는 코드에서 변하는 것 분리
+## 1. Template method
 * 변하는 부분을 가상함수로 관리하는 것
 * 전체적인 flow에서 특정 부부만 다를 경우, 가상함수로 만들어서 해당 부분만 구현
 * https://github.com/chikison/dsdp/blob/main/DAY2/0_template_method.cpp
@@ -30,7 +31,7 @@ public:
 };
 ```
 
-# 2. Strategy
+## 2. Strategy
 * 변하는 부분을 class로 따로 떼어서 분리. 떼어낸 class에서 가상함수로 관리
 * 실행시간에 정책 변경 가능. 다른 class를 호출하면 되므로
 * 멤버 데이터 접근 안되는 단점 있음. 그래서 따로 전달해줘야 됨
@@ -96,7 +97,7 @@ int main()
 	}
 }
 ```
-# 3. Policy Base Design
+## 3. Policy Base Design
 * Design Pattern이 아니라 C++ idioms의 하나임.
 * 변하는 것을 template로 교체 가능하게 하자.
     * 이렇게 하면 가상함수를 만들지 않아도 되고, 가상함수를 안쓰면 성능이 올라감
@@ -141,27 +142,68 @@ int main()
 	vector<int, MallocAllocator<int>> v(4); 
 }
 ```
-# 5. Composite
+# 2. 재귀적 포함을 많이 사용한다.
+## 4. Composite
 * A는 B를 포함하지만, A 자신도 포함할 수 있어야 하는 경우 e.g. 폴더 & 파일, MenuItem & PopupItem
 * A와 B의 공통의 기반 클래스 생성
 * 재귀적 포함을 사용한 복합객체 만들기
 * https://github.com/chikison/dsdp/blob/main/DAY2/3_Composite.cpp
 
-# 6. Decorator
+## 5. Decorator
 * 기능을 추가할 때 사용 e.g. file 암호화, 압축 등 기존 파일을 가지고 어떤 동작을 추가
 * python에도 있지요!!@로 있음
 * https://github.com/chikison/dsdp/blob/main/DAY2/4_Decorator4.cpp
 * https://github.com/chikison/dsdp/blob/main/DAY2/4_Decorator8.cpp
-
-# 7. Adapter
+# 3. 어떤 문제를 해결하기 위해 중간층(간접층)을 도입한다.
+## 6. Adapter
 * 기존 클래스의 함수이름을 변경해서 시스템에 맞도록 바꿔주는 클래스
 * 인터페이스의 불일치를 해결하는 패턴
 * 기존에 구현되어 있던 2개의 클래스를 연결해주는 패턴. 즉, 기존에 있던 기능을 함수이름만 변경해서 사용하는 패턴
 * 클래스 어댑터와 객체 어댑터가 있다. https://github.com/chikison/dsdp/blob/main/DAY2/5_Adapter2.cpp
 
-# 8. Proxy
+## 7. Proxy
 * 대행자
 * 기존 요소를 대신할 요소를 만드는 것
 * 다른 객체에 접근하기 위해 중간 대리 역할을 하는 객체를 둔다.
+* e.g. Server -> Client 통신 간에 중간에 Proxy를 두어서 Client 개발자가 Server를 몰라도 구현할 수 있도록 Proxy를 만든다.
 
-# 9. Facade
+## 8. Facade
+* 복잡한 과정을 한번에 할수 있는 사용하기 쉽게 하기 위한 중간층을 만든다.
+* 여러 class를 하나의 class를 묶어 사용한다.
+* 하위 클래스의 복잡함을 단순화 하는 상위 클래스를 제공하는 패턴
+* https://github.com/chikison/dsdp/blob/main/DAY3/3_facade3.cpp
+```c++
+// TCP Server 를 만들려면
+// => 라이브러리내의  몇개의 클래스를 사용해서
+// => 몇가지의 전형적인 절차를 거쳐야 합니다
+
+// => 이런 절차도 한가지의 책임으로 볼수 있습니다.
+// => 이책임을 담당하는 클래스를 제공합니다.
+class TCPServer
+{
+	NetworkInit init;
+//	Socket sock(SOCK_STREAM); // 멤버 데이타 안에서 생성자 인자를 전달할때는 () 하지말고
+	Socket sock{ SOCK_STREAM };// {} 로 만 가능합니다.
+public:
+	void Start(const char* ip, short port)
+	{
+		IPAddress addr(ip, port);
+		sock.Bind(&addr);
+		sock.Listen();
+		sock.Accept();
+	}
+};
+
+int main()
+{
+	// 이제 최종 사용자는 아래 처럼 사용하면 됩니다
+	TCPServer server;
+	server.Start("127.0.0.1", 4000);
+}
+```
+## 9. Bridge
+* 구현층과 추상층을 따로 분리하여 각각을 독립적으로 변형 할 수 있게 한다.
+* 추상층을 user가 사용
+* 코드 은닉 가능
+* 아래 예제에서 "MP3"라는 Bridge를 만든 것임
+* https://github.com/chikison/dsdp/blob/main/DAY3/4_Bridge2.cpp
