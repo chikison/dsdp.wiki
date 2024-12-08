@@ -158,3 +158,6 @@ int main()
 * 인터페이스의 불일치를 해결하는 패턴
 * 기존에 구현되어 있던 2개의 클래스를 연결해주는 패턴. 즉, 기존에 있던 기능을 함수이름만 변경해서 사용하는 패턴
 * 클래스 어댑터와 객체 어댑터가 있다. https://github.com/chikison/dsdp/blob/main/DAY2/5_Adapter2.cpp
+
+# 8. Proxy
+* 대행자
