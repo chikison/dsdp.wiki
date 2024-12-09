@@ -142,7 +142,7 @@ int main()
 	vector<int, MallocAllocator<int>> v(4); 
 }
 ```
-# 2. 재귀적 포함을 많이 사용한다.
+# 2. 재귀적 포함을 많이 사용한다. (Composite, Decorator)
 ## 4. Composite
 * A는 B를 포함하지만, A 자신도 포함할 수 있어야 하는 경우 e.g. 폴더 & 파일, MenuItem & PopupItem
 * A와 B의 공통의 기반 클래스 생성
@@ -154,7 +154,7 @@ int main()
 * python에도 있지요!!@로 있음
 * https://github.com/chikison/dsdp/blob/main/DAY2/4_Decorator4.cpp
 * https://github.com/chikison/dsdp/blob/main/DAY2/4_Decorator8.cpp
-# 3. 어떤 문제를 해결하기 위해 중간층(간접층)을 도입한다.
+# 3. 어떤 문제를 해결하기 위해 중간층(간접층)을 도입한다. (Adapter, Proxy, Facade, Bridge)
 ## 6. Adapter
 * 기존 클래스의 함수이름을 변경해서 시스템에 맞도록 바꿔주는 클래스
 * 인터페이스의 불일치를 해결하는 패턴
@@ -207,3 +207,32 @@ int main()
 * 코드 은닉 가능
 * 아래 예제에서 "MP3"라는 Bridge를 만든 것임
 * https://github.com/chikison/dsdp/blob/main/DAY3/4_Bridge2.cpp
+
+## 10. Command
+* 어떤 일을 할 때, 그 일을 하는 객체를 만들라는 것
+* 주어진 일, 취소하는 방법, 취소할 때 필요한 데이터 보관, 명령을 차례대로 보관 등
+* 어떤 명령을 할 경우 그 명령에 대한 class를 만들어라
+* https://github.com/chikison/dsdp/blob/main/DAY3/5_command5.cpp
+
+## 11. Singletone
+* 오직 한개의 객체만 존재하고 프로그램 어디서도 동일한 방법으로 접근가능하게 한다.
+* 전역변수라는 말
+* 싱글톤 패턴에 대한 비판이 많지만 필요할 경우 사용하면 됨
+* https://github.com/chikison/dsdp/blob/main/DAY3/6_%EC%8B%B1%EA%B8%80%ED%86%A47.cpp
+
+## 12. Flyweight
+* 속성이 동일한 객체는 공유할 수 있게 하자
+
+## Factory
+* 객체를 선택하는 방법을 제공
+* 새로운 클래스를 만들때 static 변수(singleton)에 해당 class를 등록해 놓음
+* static 변수(singleton)를 호출해서 상황에 맞게(id에 맞게) class 호출
+* Design Pattern에는 들어있지 않음
+
+## 13. Abstract Factory
+* 인터페이스로 팩토리를 만들자.
+* https://github.com/chikison/dsdp/blob/main/DAY4/3_abstract_factory2.cpp
+
+## 14. Factory Method
+* 객체를 만들기 위한 인터페이스를 제공하고 사용하지만 어떤 종류인지는 파생클래스가 결정
+* https://github.com/chikison/dsdp/blob/main/DAY4/4_factory_method3.cpp
