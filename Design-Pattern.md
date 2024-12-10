@@ -236,3 +236,68 @@ int main()
 ## 14. Factory Method
 * 객체를 만들기 위한 인터페이스를 제공하고 사용하지만 어떤 종류인지는 파생클래스가 결정
 * https://github.com/chikison/dsdp/blob/main/DAY4/4_factory_method3.cpp
+
+## 15. Observer
+* 객체 사이의 1:N 의 종속성을 정의하고 한 객체의 상태가 변하면 종속된 다른 객체에 통보가 가고 자동으로 수정이 일어나게 한다.
+* e.g. 엑셀의 table에 여러개의 chart가 연동되어 있을 때. table(1) 하나에 여러 개(N)가 종속되어 있다.
+* https://github.com/chikison/dsdp/blob/main/DAY4/5_observer3.cpp
+
+## 16. Iterator
+* 복합 객체 요소들의 내부 표현 방식을 공개하지 않고도 순차적으로 접근할 수 있는 방법을 제공한다.
+* 복합객체의 모든 요소를 동일한 방식으로 열거(순차적 접근)
+
+## 17. Visitor
+* 복합객체의 모든 요소를 동일한 방식으로 연산수행
+* 객체에 접근해서 필요한 동작 수행
+
+## 18. Memento
+* 복구가 필요할 때 해당 내용을 저장해놓았다가 나중에 복구 가능하게 한다.
+* Undo 를 할때 사용할수 있는 패턴
+    * Memento : 상태 저장 방식의 undo, 메모리 사용량 커질수 있다.
+    * Command : 동작의 취소에 의한 undo, 사용자가 어떻게 undo 할지를 코드로 작성
+
+## 19. Chain Of Responsibility(책임의 전가)
+* 발생된 문제(이벤트)를 고리에 따라 옆으로 전달
+* 해결하면 중단될수도 있고, 해결되도 계속 옆으로 보낼 수 있다. 
+* 다음 것을 계속 호출하면서 어떤 동작 수행
+* https://github.com/chikison/dsdp/blob/main/DAY5/4_GUI6.cpp
+
+## 20. State
+* 객체의 "상태"에 따라 모든(거의 대부분의) 동작이 변경
+* e.g. 게임 아이템 먹었을 때 캐릭터가 변경될 때 
+* https://github.com/chikison/dsdp/blob/main/DAY5/5_State3.cpp
+
+## 21. Builder
+* 축구게임에서 국가별 옷, 유니폼 등이 다르다. 이런 경우 나라별 class를 만들고 멤버함수를 다르게 구현
+* https://github.com/chikison/dsdp/blob/main/DAY5/6_Builder2.cpp
+
+## 강사님 정리 내용
+* 결국 위 코드는 변하는 것을 다른 클래스로 만들어서 인터페이스 기반으로 교체하는 코드 입니다.
+* 아래 3개의 패턴은 class Diagram 이 동일 합니다.
+* strategy(전략패턴) : 객체가 사용하는 "알고리즘" 을 교체 하는것
+    * ex) 바둑게임에서 "다음수 예측" 하는 방법. 객체의 동작 전체가 변경되는 것은 아니다.
+* state : 객체의 "상태"에 따라 모든(거의 대부분의) 동작이 변경.
+    * ex) 자판기는 "동전 투입 유무" 에 따라 모든 동작이 변경됩니다. "NoCoin", "HasCoin" 으로 2개의 동작 클래스를 만들어서 "동전 투입시 상태를 교체"
+* builder : 복잡한 객체를 만들때 만드는 방법은 동일하게 하고 각 공정의 결과를 다르게 할때.
+
+## 22. Mediator(중재자 패턴)
+* 자신이 변경되었을 때 중재자에게도 알림
+* 중재자는 모든 협력자를 알고 있어야 함
+* https://github.com/chikison/dsdp/blob/main/DAY5/7_Mediator3.cpp
+
+# SOLID
+* https://github.com/chikison/dsdp/blob/main/DAY5/SOLID.cpp
+* SRP : Single Responsibility Principle
+    * 하나의 클래스는 하나의 책임(기능)만!!
+* OCP : Open Close Principle            
+    * 기능확장에 열려 있고, 코드 수정에는 닫혀 있어야!!
+* LSP : Liskov Substitution Principle 
+    * 기반 클래스가 필요한 곳은 파생 클래스로 치환할수 있어야 한다.
+* ISP : Interface Segregation Principle
+    * 인터페이스의 격리(분리)의 원칙
+    * 각 클라이언트가 필요로 하는 인터페이스들을 분리함으로써, 클라이언트가 사용하지 않는 인터페이스에 변경이 발생하더라도 영향을 받지 않도록 만들어야 하는 것이 핵심이다.
+* DIP : Dependency Inversion Principle    
+    * 의존 관계 역전의 법칙 
+    * 상위 모듈은 하위 모듈의 세부 구현에 의존하면 안된다.
+    * 상위 모듈은 하위 모듈의 추상에 의존해야 한다.
+    * 세부 사항에 의존하지 말고, 추상에 의존하라는 것
